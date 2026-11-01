@@ -142,3 +142,6 @@ examples
 plugin/target
 plugin/target/*
 plugin/Cargo.lock
+# 本地运行产物
+run.flag
+screen.exe.WebView2/
