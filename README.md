@@ -66,8 +66,9 @@ deno run --allow-read --allow-write --allow-run --allow-net --allow-env \
 deno task view
 ```
 
-- 默认监听本机第一个非回环 IPv4 地址的 `8864` 端口。
-- 自动打开浏览器访问 `http://<local-ip>:8864`。
+- 默认监听 `0.0.0.0:8864`（所有 IPv4 网卡），启动时打印全部可访问地址。
+- 支持 `--host <addr>`、`--port <port>`、`--no-open`，或环境变量 `HOST` / `PORT` / `NO_OPEN=1`。
+- 自动打开浏览器访问 `http://127.0.0.1:8864`。
 - 修改 `src/`、`assets/`、`index.html` 等文件后，页面会自动刷新。
 
 ### 3. 打包产物

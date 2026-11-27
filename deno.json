@@ -1,6 +1,6 @@
 {
   "name": "@funxdata/toolkit",
-  "version": "0.2.22",
+  "version": "0.2.23",
   "license": "MIT",
   "repository": "https://github.com/funxdata/web-tkit",
 
@@ -21,7 +21,8 @@
   "tasks": {
     "view":    "deno run --allow-net --allow-read --allow-write --allow-run --allow-env --allow-ffi --allow-sys server/server.ts",
     "pack":    "deno run --allow-net --allow-read --allow-write --allow-run --allow-env --allow-ffi --allow-sys server/pack.ts",
-    "release": "deno run --allow-net --allow-read --allow-write --allow-run --allow-env --allow-ffi --allow-sys server/release.ts"
+    "release": "deno run --allow-net --allow-read --allow-write --allow-run --allow-env --allow-ffi --allow-sys server/release.ts",
+    "test":    "deno test --allow-all tests/"
   },
 
   "imports": {
@@ -60,8 +61,7 @@
     "pages/",
     "dist/",
     "plugin/",
-    "index.html",
-    "tests/"
+    "index.html"
   ],
 
   "publish": {

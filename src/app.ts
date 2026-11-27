@@ -1,6 +1,15 @@
 // src/app.ts
 
-const router = (globalThis as any)["GlobalPagesRouter"];
+type PagesRouterLike = {
+  on(
+    path: string,
+    title: string,
+  ): { title: string; hook: () => void } | null;
+  replace(path: string): unknown;
+};
+
+const router = (globalThis as { GlobalPagesRouter?: PagesRouterLike })
+  .GlobalPagesRouter;
 
 import { homePage }    from "./pages/home.ts";
 import { httpPage }    from "./pages/http.ts";
@@ -18,7 +27,7 @@ if (!router) {
     const el = document.getElementById("app");
     if (!el) return console.error("[app] ❌ 找不到 #app");
     el.innerHTML = html;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    globalThis.scrollTo({ top: 0, behavior: "smooth" });
     console.log("[app] 渲染完成，长度 =", html.length);
   };
 

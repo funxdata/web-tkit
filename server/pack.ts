@@ -23,7 +23,15 @@ const ext = extname(pack_src);
 const name = nameWithExt.replace(ext, "");
 
 // 3. 加载 import map
-let importMap: any = {};
+type ImportMapLike = {
+  imports?: Record<string, string>;
+  scopes?: Record<string, Record<string, string>>;
+  project?: string;
+  name?: string;
+  version?: string;
+};
+
+let importMap: ImportMapLike = {};
 try {
   const text = await Deno.readTextFile("deno.json");
   const json = JSON.parse(text);

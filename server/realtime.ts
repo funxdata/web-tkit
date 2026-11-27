@@ -71,6 +71,8 @@ export const real_time_info = async (file_src: string): Promise<string> => {
 
 /** 供 watch 调用，文件变更时清掉对应缓存 */
 export const invalidate_realtime = (filePath: string): void => {
+  // handler 缓存的是绝对路径，watchFs 给出的也可能是绝对路径
+  cache.delete(resolve(filePath));
   const normalized = filePath.replace(/^\.\//, "");
   cache.delete(normalized);
   cache.delete("./" + normalized);

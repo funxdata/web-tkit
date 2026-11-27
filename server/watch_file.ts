@@ -1,5 +1,7 @@
 // server/watch_file.ts
 import { normalize, SEPARATOR } from "@std/path";
+import { invalidate_realtime } from "./realtime.ts";
+import { invalidate_view_css } from "./parsecss.ts";
 
 const IGNORED_DIRS = new Set([
   "node_modules",
@@ -30,7 +32,7 @@ export const Watch_Files = (
 ): WatcherHandle => {
   const watcher = Deno.watchFs(["./"]);
 
-  let pending = new Set<string>();
+  const pending = new Set<string>();
   let timer: number | null = null;
 
   const flush = (): void => {
@@ -38,6 +40,15 @@ export const Watch_Files = (
     if (pending.size === 0) return;
     const paths = [...pending];
     pending.clear();
+
+    // 文件被改写后必须让编译缓存失效，否则 mtime 精度低时可能返回旧产物
+    for (const filePath of paths) {
+      if (filePath.endsWith(".ts") || filePath.endsWith(".js")) {
+        invalidate_realtime(filePath);
+      } else if (filePath.endsWith(".css")) {
+        invalidate_view_css(filePath);
+      }
+    }
 
     console.log(`[watch] ${paths.length} file(s) changed, reload`);
     onReload?.(paths);

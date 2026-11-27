@@ -1,4 +1,5 @@
 // server/parsecss.ts
+import { resolve } from "@std/path";
 import postcss from "postcss";
 import autoprefixer from "autoprefixer";
 import tailwindPostcss from "@tailwindcss/postcss";
@@ -52,5 +53,13 @@ export const pack_tailwindcss = async (
 ): Promise<void> => {
   const css = await compile(inputFile, true);
   await Deno.writeTextFile(outFile, css);
+};
+
+/** 供 watch 调用，CSS 文件变更时清掉对应缓存 */
+export const invalidate_view_css = (filePath: string): void => {
+  viewCache.delete(resolve(filePath));
+  const normalized = filePath.replace(/^\.\//, "");
+  viewCache.delete(normalized);
+  viewCache.delete("./" + normalized);
 };
 
