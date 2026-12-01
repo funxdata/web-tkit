@@ -68,9 +68,34 @@ function openBrowser(url: string): void {
     : ["xdg-open", url];
 
   try {
-    new Deno.Command(cmd, { args }).spawn();
+    // 桌面启动器 / 浏览器的诊断输出（例如 Chromium 在已有实例上打开新标签时，
+    // zygote 退出打印的 "Broken pipe"）与开发服务器无关，不应污染终端日志。
+    const child = new Deno.Command(cmd, {
+      args,
+      stdin: "null",
+      stdout: "null",
+      stderr: "null",
+    }).spawn();
+
+    child.status.then(({ code }) => {
+      if (code !== 0) {
+        console.warn(
+          `[web-tkit] 自动打开浏览器失败（退出码 ${code}），请手动访问 ${url}`,
+        );
+      }
+    }).catch((err) => {
+      console.warn(
+        `[web-tkit] 无法自动打开浏览器：${
+          err instanceof Error ? err.message : err
+        }，请手动访问 ${url}`,
+      );
+    });
   } catch (err) {
-    console.warn(`[web-tkit] 无法自动打开浏览器：${err}`);
+    console.warn(
+      `[web-tkit] 无法自动打开浏览器：${
+        err instanceof Error ? err.message : err
+      }，请手动访问 ${url}`,
+    );
   }
 }
 
