@@ -10,6 +10,9 @@ const IGNORED_DIRS = new Set([
   ".git",
   ".vscode",
   ".cache",
+  // 工具元数据目录：Reasonix 会持续写入 .reasonix/tasks，触发前端无意义刷新
+  ".reasonix",
+  ".deno",
 ]);
 
 const isIgnored = (filePath: string): boolean => {
